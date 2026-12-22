@@ -10,6 +10,11 @@
             MovieSpace
         {% endblock %}
     </title>
+    {% block social %}
+        {% include 'social_meta.html' with meta_title='MovieSpace' meta_description='Discover films, explore the cast and share your next favorite movie.' %}
+    {% endblock %}
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
     <link rel="stylesheet"
           href="{% static 'css/style.css' %}?v=27">
     <link rel="stylesheet" href="{% static 'css/favorites.css' %}?v=3">

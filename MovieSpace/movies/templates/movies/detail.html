@@ -3,6 +3,9 @@
 {% block title %}
     {{ movie.title }} · MovieSpace
 {% endblock %}
+{% block social %}
+    {% include 'social_meta.html' with meta_title=movie.title meta_description=movie.description meta_image=movie.featured_image %}
+{% endblock %}
 {% block content %}
 <div class="detail-top">
     <div class="wrap page">

@@ -1,0 +1,16 @@
+{% load static %}
+{% with site=request.scheme|add:'://'|add:request.get_host %}
+<meta name="description" content="{{ meta_description|truncatewords:30 }}">
+
+<meta property="og:title" content="{{ meta_title }}">
+<meta property="og:description" content="{{ meta_description|truncatewords:30 }}">
+<meta property="og:image" content="{% if meta_image %}{% if meta_image.url|slice:':1' == '/' %}{{ site }}{% endif %}{{ meta_image.url }}{% else %}{{ site }}{% static 'images/og-image.jpg' %}{% endif %}">
+<meta property="og:url" content="{{ site }}{{ request.path }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MovieSpace">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta_title }}">
+<meta name="twitter:description" content="{{ meta_description|truncatewords:30 }}">
+<meta name="twitter:image" content="{% if meta_image %}{% if meta_image.url|slice:':1' == '/' %}{{ site }}{% endif %}{{ meta_image.url }}{% else %}{{ site }}{% static 'images/og-image.jpg' %}{% endif %}">
+{% endwith %}

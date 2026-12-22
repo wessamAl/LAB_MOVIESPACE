@@ -1,4 +1,10 @@
 {% extends 'base.html' %}
+{% block title %}
+    {{ actor.name }} · MovieSpace
+{% endblock %}
+{% block social %}
+    {% include 'social_meta.html' with meta_title=actor.name meta_description=actor.bio meta_image=actor.avatar %}
+{% endblock %}
 {% block content %}
 <div class="wrap page">
     <div class="breadcrumb">
